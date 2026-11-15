@@ -44,7 +44,7 @@ public abstract class Account {
     //    Methods
     public abstract void deposit(double amount);
 
-    public abstract boolean withdraw(double amount);
+    public abstract void withdraw(double amount);
 
     public void displayAccountInfo() {
         System.out.println("Bank bank.accounts.Account no.: " + accountNumber + "\nHolder's Name:" + accountHolderName + "\nCurrent Balance: " + balance);

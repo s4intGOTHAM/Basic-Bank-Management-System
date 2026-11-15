@@ -1,10 +1,12 @@
 package bank.accounts;
 
+import bank.exceptions.InsufficientFundsException;
+import bank.exceptions.InvalidAmountException;
 import bank.transactions.Auditable;
 
 public class CurrentAccount extends Account implements Auditable {
 
-    private double overdraftLimit;
+    private final double overdraftLimit;
 
     //  Constructor  //
     public CurrentAccount(String accountNumber, String accountHolderName, double balance, double overdraftLimit) {
@@ -27,25 +29,21 @@ public class CurrentAccount extends Account implements Auditable {
     }
 
     @Override
-    public boolean withdraw(double amount) {
+    public void withdraw(double amount) {
         if (amount < 0) {
-            IO.println("Fatal error: Amount must be a valid number!");
-
-            return false;
+            throw new InvalidAmountException("Fatal error: Amount must be a valid number!");
         }
-
-        if (amount > (getBalance() + overdraftLimit)) {
-            IO.println("Fatal Error: Insufficient funds to complete the transaction");
-            return false;
+        else if (amount > (getBalance() + overdraftLimit)) {
+throw new InsufficientFundsException("Error: Invalid amount to conduct this transaction");
+        } else {
+            setBalance(getBalance() - amount);
+            IO.println("Successfully withdrew " + amount + "ksh");
         }
-        setBalance(getBalance() - amount);
-        IO.println("Successfully withdrew " + amount + "ksh");
-        return true;
     }
 
 @Override
     public String generateAuditTrail(){
-     return null;
+    return ("Current Account [" + getAccountNumber() + "] - Holder: " + getAccountHolderName() + " - Current Balance: " + getBalance() + "ksh");
 }
 }
 

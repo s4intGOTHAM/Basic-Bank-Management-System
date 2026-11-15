@@ -1,13 +1,15 @@
 package bank.accounts;
 
+import bank.exceptions.InsufficientFundsException;
+import bank.exceptions.InvalidAmountException;
 import bank.transactions.Auditable;
 
 public class SavingAccount extends Account implements Auditable {
 
-private double interestRate;
+    private double interestRate;
 
 
-//Constructor//
+    //Constructor//
     public SavingAccount(String accountNumber, String accountHolderName, double balance) {
         super(accountNumber, accountHolderName, balance);
         this.interestRate = interestRate;
@@ -15,29 +17,31 @@ private double interestRate;
     }
 
 
-//Methods//
+    //Methods//
     @Override
     public void deposit(double amount) {
-if(amount < 0 ){
- System.out.println("Fatal error: Enter a valid amount");
- return;
-}
+        if (amount < 0) {
+            System.out.println("Fatal error: Enter a valid amount");
+            return;
+        }
 
 //Logic for adding amount deposited to the balance via setter and getter
-setBalance(getBalance()+amount);
-System.out.println("Transaction successful!");
-System.out.println("Amount deposited: "+getBalance()+"ksh");
+        setBalance(getBalance() + amount);
+        System.out.println("Transaction successful!");
+        System.out.println("Amount deposited: " + getBalance() + "ksh");
     }
 
     @Override
-    public boolean withdraw(double amount) {
-        if (amount > getBalance() || amount == 0){
-        System.out.println("Fatal Error: Insufficient Funds for the Transaction");
-        return false;
+    public void withdraw(double amount) {
+        if (amount < 0) {
+            throw new InvalidAmountException("Fatal error: Amount must be a valid number!");
+        } else if (amount > getBalance() || amount == 0) {
+            throw new InsufficientFundsException("Error: Invalid amount to conduct this transaction");
+
+        } else {
+            setBalance(getBalance() - amount);
+            IO.println("Successfully withdrew " + amount + "ksh");
         }
-        setBalance(getBalance()-amount);
-        System.out.println("Successfully withdrew "+amount+"ksh");
-        return true;
     }
 
     @Override

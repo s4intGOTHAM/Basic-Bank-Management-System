@@ -1,9 +1,14 @@
 package bank.exceptions;
+//unchecked exception - programming logic error expected
+public class InsufficientFundsException extends RuntimeException {
 
-public  class InsufficientFundsException extends RuntimeException{
-
-    String message = "Error! You have insufficient funds to complete this transaction";
-    public InsufficientFundsException (String message) {
+    public InsufficientFundsException(String message) {
         super(message);
     }
 }
+
+//if (the balance is less ){
+//have the exception called
+// }else {
+//proceeding logic i js lift from the original method
+//}

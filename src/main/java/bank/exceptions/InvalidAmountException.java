@@ -1,7 +1,7 @@
 package bank.exceptions;
 
-public class InvalidAmountException extends Exception {
-    String message = "Error! Invalid amount entered";
+public class InvalidAmountException extends RuntimeException {
+
     public InvalidAmountException (String message) {
         super(message);
     }
