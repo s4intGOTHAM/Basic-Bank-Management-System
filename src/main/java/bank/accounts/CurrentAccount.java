@@ -4,7 +4,8 @@ import bank.exceptions.InsufficientFundsException;
 import bank.exceptions.InvalidAmountException;
 import bank.transactions.Auditable;
 
-public class qCurrentAccount extends Account implements Auditable {
+public class CurrentAccount extends Account implements Auditable {
+
 
     private final double overdraftLimit;
 
